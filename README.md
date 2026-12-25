@@ -4,6 +4,10 @@ An open-source platform for running a crew of AI agents. Each agent has its own 
 schedule, works inside a Docker sandbox, and can hand work to the other agents on the crew. You manage them from a
 web dashboard.
 
+NanoCrew began as a fork of [NanoClaw](https://github.com/qwibitai/nanoclaw) (the orchestrator), and its Python agent
+runtime is adapted from nanobot. Added on top: the web dashboard and API, agent handoffs and swarm, approvals, result
+checking with judge models, and spend limits. Full credits in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 > **Status:** v0.1, early. It runs, but expect rough edges and breaking changes. See [Roadmap](#roadmap).
 
 [![CI](https://github.com/shivasaini04/nanocrew/actions/workflows/ci.yml/badge.svg)](https://github.com/shivasaini04/nanocrew/actions/workflows/ci.yml)
@@ -38,6 +42,18 @@ https://github.com/user-attachments/assets/5d2caeeb-12d3-4caa-bfe7-13bc76954cd2
 - **Tools and skills.** 70+ built-in tools, about 200 skills (markdown playbooks the agent loads on demand), and MCP
   support for external tool servers.
 - **Observability.** Per-cycle logs, cost tracking, run history and a live view of the agent's browser.
+
+## Testing the judges
+
+A judge that accepts everything looks fine until you test it. [`src/swarm/calibrate.ts`](src/swarm/calibrate.ts)
+runs the checks against 21 planted results with known answers (11 bad, 10 good).
+
+Last recorded run (September 2026, judge panel Ling 3.0 Flash + GPT-5 mini): 11 of 11 bad results rejected, 0 of 10
+good ones rejected. The cases read live web pages, so results can change. With the stack running:
+
+```bash
+docker exec -w /app nanocrew-orchestrator node dist/swarm/calibrate.js
+```
 
 ## Architecture in one picture
 
